@@ -98,6 +98,11 @@
   而是把平台侧语言拼成 `-D language=<平台语言>` 覆盖它。留在默认英文会让中文分词（jieba）
   静默失效——构建一条警告都不报，`fail_on_warning` 也拦不住，只是中文搜不到。
   `doc/conf.py` 的 `_check_rtd_language` 把这条平台设置错误变成构建期硬错误。
+- **URL versioning scheme 必须设为 Single version without translations**（一次性设置）：
+  本站只有一种语言、只有 `latest` 一个版本，该方案让文档地址直接落在根域
+  `https://daoappsgithubio.readthedocs.io/`，去掉 `/zh-cn/latest/` 两段前缀。
+  改回多版本方案会让 `switcher.json` 的裸基址拼出 404，须同步补回路径前缀；
+  旧链接失效时用 RTD 的 redirects 兜底。RTD 的 project slug 不支持自助修改。
 - `formats` 只列 `htmlzip`：`pdf` 走 latex builder 而默认 pdflatex 不认中文字符，
   `epub` 要求 conf.py 提供 `version`（本站无版本号），两者在当前配置下都会失败。
 - 本站不构建 Python 发行包，依赖唯一来源是 `pyproject.toml` 的 `[dependency-groups]`：

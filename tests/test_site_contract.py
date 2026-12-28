@@ -631,11 +631,17 @@ def test_switcher_covers_both_channels():
     域名是 RTD 上的**既成事实**，不是可以随手填的占位：RTD 的 slug 由仓库名
     `daoapps.github.io` 自动派生为 `daoappsgithubio`。曾经按「daoapps」写入，
     实测打开是 404 Project not found——改这里之前请先在浏览器确认可达。
+
+    RTD 侧平台 URL versioning scheme 是 Single version without translations，
+    所以基址就是根域、不带 `/zh-cn/latest/` 路径段；带上旧前缀会让「基址 + 当前页
+    路径」拼出 404。scheme 切回多版本方案时必须同步把路径前缀补回来。
     """
     by_version = {e["version"]: e for e in _switcher_entries()}
     assert set(by_version) == {"gh-pages", "rtd"}, f"清单未覆盖双通道：{set(by_version)}"
-    assert by_version["gh-pages"]["url"].startswith("https://daoapps.github.io/")
-    assert by_version["rtd"]["url"].startswith("https://daoappsgithubio.readthedocs.io/")
+    assert by_version["gh-pages"]["url"] == "https://daoapps.github.io/"
+    assert by_version["rtd"]["url"] == "https://daoappsgithubio.readthedocs.io/", (
+        "RTD 基址必须是不带语言/版本路径段的根域（单版本无翻译 scheme）"
+    )
     for entry in by_version.values():
         assert entry["url"].endswith("/"), f"基址未以 / 结尾，会拼出坏 URL：{entry['url']}"
 

@@ -108,7 +108,8 @@ html_theme_options = {
     # 校验，读不到即 warning，本站开了 -W（RTD 侧 fail_on_warning）会直接构建失败；
     # 更糟的是首次部署前该文件还不存在，必然形成自举死锁。相对路径改为读本地文件：
     # 校验仍在（条目缺 url/version 会 warning → 被 -W 拦下），且无网络依赖；
-    # 前端按站点根解析它，故 GitHub Pages 与 RTD 的 /zh-cn/latest/ 前缀下都取得到。
+    # 前端按站点根解析它，故 GitHub Pages 与 RTD 的根域下都取得到——RTD 侧平台
+    # 已设为单版本无翻译（URL versioning scheme），地址就是根域，不再带 /zh-cn/latest/ 前缀。
     "switcher": {
         "json_url": "_static/switcher.json",
         "version_match": _CURRENT_CHANNEL,

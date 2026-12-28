@@ -95,9 +95,12 @@ python -m http.server -d _build/html 8931
 | 挂载点 | `conf.py` 的 `primary_sidebar_end` | 取 `["version-switcher", "sidebar-ethical-ads"]`；主题默认只有后者，覆盖时把它带上，免得顺手砍掉 RTD 侧的伦理广告位 |
 
 > RTD 项目 slug 是 `daoappsgithubio`——RTD 按仓库名 `daoapps.github.io` **自动派生**（不是 `daoapps`，
-> 后者实测打开是 404 Project not found），故站点基址为 `https://daoappsgithubio.readthedocs.io/zh-cn/latest/`。
+> 后者实测打开是 404 Project not found）；RTD 的 slug 不支持自助修改，只能发邮件请 support 改或删项目重建。
+> 平台侧 URL versioning scheme 已设为 **Single version without translations**（本站只有一种语言、只有 `latest`），
+> 故站点基址就是根域 `https://daoappsgithubio.readthedocs.io/`，不再带 `/zh-cn/latest/` 两段前缀。
 > 清单里只写这个**裸基址**（以 `/` 结尾），别把浏览器地址栏里的 `index.html` 一起抄进来：
 > 前端拼的是「基址 + 当前页路径」，多一段 `index.html` 会拼出坏 URL。
+> 若日后把 scheme 切回多版本方案，基址要同步补回路径前缀，否则切换器会拼出 404。
 
 ## 内容纪律（摘要）
 
